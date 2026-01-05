@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Estilos y script oficial de la Cajita PayPhone -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.payphonetodoesposible.com/box/v1.1/payphone-payment-box.css"
+  />
+  <script
+    type="module"
+    src="https://cdn.payphonetodoesposible.com/box/v1.1/payphone-payment-box.js"
+  ></script>
+
+  <title>Pago con PayPhone - Localhost</title>
+</head>
+
+<body style="font-family: Arial; padding: 30px;">
+
+  <h2>Pago con PayPhone (Localhost)</h2>
+
+  <!-- AQUÍ SE RENDERIZA LA CAJITA -->
+  <div id="pp-button"></div>
+
+  <script type="module">
+    // 🔴 PEGA AQUÍ TUS DATOS REALES
+    const TOKEN = "IdY0nkjmiV-AfjAUGvO4aI_ccah0o3EBHvNHCAZZVvVjA_VU2PxjDpOIYf0iENXYY-o5JuB_dc5whi3saocsSvtbef8scSxrmlJztrImG1BUyUNjUcRx9lxytTu6i3sRnI4K4CLNtl0W8uTheSQsFd7TTLPvC-Jar-3eKXwSNmG3d7q68DCf6c8C5u34rUTzMSczRMb8f99dC-x667UpHXmrxSOdOZifvf1blLzNHKLDPOsPyo2nPr0P-48jS8z0vBdrTrS92VTO6N4WHCj-Kv4OUIIpmraXBYPlyouF-h1oCzy_X3O8E4EYjMHtr9IXHWj73zImKTlnKor9EiIcC8g5frg";
+    const STOREID = "e86f58e1-1bb6-489e-8f07-95361ab28ab4";
+
+    // 💵 $2.00 en centavos
+    const amount = 200;
+
+    // ID único de transacción
+    const clientTransactionId = "TX-" + Date.now();
+
+    // Espera a que cargue el DOM
+    window.addEventListener("DOMContentLoaded", () => {
+      new window.PPaymentButtonBox({
+        token: TOKEN,
+        clientTransactionId: clientTransactionId,
+        amount: amount,
+        amountWithoutTax: amount,
+        currency: "USD",
+        storeId: STOREID,
+        reference: "Pago de prueba PayPhone - Localhost"
+      }).render("pp-button");
+    });
+  </script>
+
+  <hr>
+  <small>
+    URL de respuesta configurada:
+    <strong>http://localhost:3000/respuesta.html</strong>
+  </small>
+
+</body>
+</html>
+

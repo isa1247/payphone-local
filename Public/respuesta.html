@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Respuesta de PayPhone</title>
+</head>
+
+<body style="font-family: Arial; padding: 30px;">
+
+  <h2>Respuesta de PayPhone</h2>
+
+  <div id="resultado"></div>
+
+  <script>
+    // Leer parámetros de la URL
+    const params = new URLSearchParams(window.location.search);
+
+    const id = params.get("id");
+    const clientTransactionId = params.get("clientTransactionId");
+
+    let html = "<ul>";
+
+    if (id) {
+      html += `<li><b>ID PayPhone:</b> ${id}</li>`;
+    }
+
+    if (clientTransactionId) {
+      html += `<li><b>Client Transaction ID:</b> ${clientTransactionId}</li>`;
+    }
+
+    if (!id && !clientTransactionId) {
+      html += "<li>No se recibieron datos de PayPhone</li>";
+    }
+
+    html += "</ul>";
+
+    document.getElementById("resultado").innerHTML = html;
+  </script>
+
+</body>
+</html>
+
